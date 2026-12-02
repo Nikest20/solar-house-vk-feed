@@ -26,8 +26,8 @@ function Get-ActiveStageProcesses {
     @(
         Get-CimInstance Win32_Process -ErrorAction Stop |
             Where-Object {
-                ($_.Name -match '^(node|pwsh|powershell)(\\.exe)?$') -and
-                ($_.CommandLine -match '(?i)(offline-stage|upload-vk-photo)\\.mjs|Sync-VK-Staging\\.ps1')
+                ($_.Name -match '^(node|pwsh|powershell)(\.exe)?$') -and
+                ($_.CommandLine -match '(?i)(offline-stage|upload-vk-photo)\.mjs|Sync-VK-Staging\.ps1')
             }
     )
 }
