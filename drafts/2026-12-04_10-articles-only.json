@@ -2,11 +2,11 @@
   "week_id": "solar-house-vk-2026-12-04_10-articles",
   "version": 1,
   "timezone": "Europe/Moscow",
-  "review_status": "needs_approval",
+  "review_status": "approved",
   "publication_enabled": false,
   "video_automation_enabled": false,
   "stories_enabled": false,
-  "images_status": "visual_briefs_only",
+  "images_status": "generated_pending_git_upload_and_vk_stage",
   "period_start": "2026-12-04",
   "period_end": "2026-12-10",
   "content_policy": "Four static-image VK articles. Explicit owner approval required before creating entries in queue/. No automatic videos or stories.",
@@ -21,7 +21,7 @@
       "id": "solar-house-window-installation-20261204",
       "date": "2026-12-04",
       "publish_at": "2026-12-04T10:00:00+03:00",
-      "status": "needs_approval",
+      "status": "approved",
       "format": "image_post",
       "title": "Хорошее окно можно испортить монтажом",
       "category": "expert_quality",
@@ -30,25 +30,31 @@
       "reference_urls": [
         "https://protect.gost.ru/gost/details/09b731bf-531e-428b-8ef9-556ed2d1c110",
         "https://base.garant.ru/70815308/"
-      ]
+      ],
+      "image": "2026-12-04-window-installation.jpg",
+      "approved_image_sha256": "15e97bf419c0228aaedbbf5c052c4dadf2d2241b8405c47141673ceb365f7195",
+      "owner_approved_at": "2026-12-02"
     },
     {
       "id": "solar-house-technical-room-20261206",
       "date": "2026-12-06",
       "publish_at": "2026-12-06T10:00:00+03:00",
-      "status": "needs_approval",
+      "status": "approved",
       "format": "image_post",
       "title": "Техническое помещение: маленькая комната с большой ролью",
       "category": "planning",
       "text": "🔧 КУДА СПРЯТАТЬ ВСЁ, ЧТО ДЕЛАЕТ ДОМ УДОБНЫМ?\n\nВ красивых планировках мы сразу замечаем кухню-гостиную, спальни и террасу.\n\nА техническое помещение? О нём нередко вспоминают, когда проект уже почти готов.\n\nМежду тем в доме нужно предусмотреть место для оборудования: котла или другого источника отопления, бойлера, коллекторов, фильтров, насосов и электрического щита — в зависимости от выбранных инженерных систем.\n\nПочему важно продумать это заранее?\n\n✅ Оборудование не занимает полезное пространство санузла или кухни.\n✅ К узлам можно подойти для осмотра и обслуживания.\n✅ Проще заранее определить места ввода коммуникаций и разводки.\n✅ Меньше неожиданных переделок на этапе отделки.\n\nПри этом у технического помещения нет одного «правильного» размера для всех домов. Габариты, вентиляция, безопасные расстояния и условия установки зависят от конкретного оборудования и проекта.\n\nВ Solar House мы предлагаем обсуждать инженерию одновременно с планировкой, а не после неё.\n\nКак думаете, лучше выделить отдельную техническую комнату или разместить всё в подсобной зоне?\n\n#SolarHouse #ПланировкаДома #ИнженерияДома #ЗагородныйДом",
       "visual_brief": "Фотореалистичный вертикальный интерьер 4:5 небольшой, но просторной для обслуживания, чистой технической комнаты в загородном доме: настенный электрический котёл, аккуратный коллектор тёплого пола, бойлер, фильтры, электрический щит в отдельной безопасно расположенной зоне, все узлы доступны, реалистичная прокладка труб и кабелей, без текстовых надписей и выдуманных технических маркировок. Никаких утверждений о соответствии реальной схеме, условная визуализация, не фотография Solar House.",
-      "reference_urls": []
+      "reference_urls": [],
+      "image": "2026-12-06-technical-room.jpg",
+      "approved_image_sha256": "40156956614eeb5c109e5ef648f1894e514a023a43e0ba5e99199420801bbfcd",
+      "owner_approved_at": "2026-12-02"
     },
     {
       "id": "solar-house-sockets-furniture-20261208",
       "date": "2026-12-08",
       "publish_at": "2026-12-08T10:00:00+03:00",
-      "status": "needs_approval",
+      "status": "approved",
       "format": "image_post",
       "title": "Электрика начинается с расстановки мебели",
       "category": "lifestyle_planning",
@@ -56,13 +62,16 @@
       "visual_brief": "Вертикальный фотореалистичный кадр 4:5: светлая уютная кухня-гостиная современного каркасного загородного дома, красивое деревянное оформление и практично расположенные ненавязчивые розетки возле рабочей зоны и дивана, мягкий естественный свет, продуманная мебель, без штампов, без надписей, без людей. Не выдавать за реальный объект Solar House.",
       "reference_urls": [
         "https://www.pkb-titan.ru/upload/library/SP/SP%2031-105-2002.pdf"
-      ]
+      ],
+      "image": "2026-12-08-electrical-planning.jpg",
+      "approved_image_sha256": "dead74d75ac13ce2bd66ea1ce8f2ec9daed540937595b0a21bd6dc9dddb2fbe2",
+      "owner_approved_at": "2026-12-02"
     },
     {
       "id": "solar-house-hidden-work-inspection-20261210",
       "date": "2026-12-10",
       "publish_at": "2026-12-10T10:00:00+03:00",
-      "status": "needs_approval",
+      "status": "approved",
       "format": "image_post",
       "title": "Что нужно увидеть до закрытия стен?",
       "category": "quality_trust",
@@ -70,7 +79,12 @@
       "visual_brief": "Вертикальное фотореалистичное фото 4:5 аккуратно собранного открытого деревянного каркаса внутренней стены с частично смонтированным утеплителем и правильно выглядящими непрерывными мембранами, строительная стадия до внутренней обшивки, визуальная возможность осмотреть стойки, крепеж и проходы инженерии, реалистичные пропорции, на фоне аккуратная стройплощадка, без людей, надписей и выдуманных маркировок. Это условная иллюстрация и не фото реального объекта Solar House.",
       "reference_urls": [
         "https://www.pkb-titan.ru/upload/library/SP/SP%2031-105-2002.pdf"
-      ]
+      ],
+      "image": "2026-12-10-hidden-works.jpg",
+      "approved_image_sha256": "ad8ae555822c7014eb61ac36d6fb73912e230b2b70835b730973c8707ccc4dbc",
+      "owner_approved_at": "2026-12-02"
     }
-  ]
+  ],
+  "owner_approved_at": "2026-12-02",
+  "production_note": "Explicit user approval of four posts; wall publishing controlled only by queue and photo_attachment staging. Photos generated and ZIP prepared for Windows import, not yet committed under media."
 }
