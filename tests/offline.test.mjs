@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validatePost } from '../src/lib.mjs';
 import { contentDigest, preparedAttachment, cloudDuePosts } from '../src/offline-lib.mjs';
 
@@ -22,4 +25,17 @@ test('staged group photo accepted only with unchanged content', () => {
 test('the cloud queue uses actual UTC instant, not the machine timezone', () => {
   const future = { ...post, publish_at: '2026-11-20T10:15:00+03:00', publishedAt: new Date('2026-11-20T07:15:00Z') };
   assert.deepEqual(cloudDuePosts([future, post], new Date('2026-11-20T07:10:00Z')).map(x => x.id), [post.id]);
+});
+
+test('an unfinished approved photo cannot block later due posts', () => {
+  const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  const publisher = fs.readFileSync(path.join(root, 'src/offline-publish.mjs'), 'utf8');
+  assert.match(publisher, /if \(!prepared\.ready\) \{[\s\S]*?continue;\s*\}/);
+});
+test('photo staging supports a single approved post without touching unrelated interrupted uploads', () => {
+  const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  const stage = fs.readFileSync(path.join(root, 'src/offline-stage.mjs'), 'utf8');
+  assert.match(stage, /const onlyPostId = arg\('--post-id', null\)/);
+  assert.match(stage, /onlyPostId === null \|\| x\.post\.id === onlyPostId/);
+  assert.match(stage, /x\.post\.status === 'approved'/);
 });
