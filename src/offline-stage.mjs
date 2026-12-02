@@ -25,6 +25,8 @@ const queueDir = path.resolve(arg('--queue-dir', path.join(ROOT, 'queue')));
 const mediaDir = path.resolve(arg('--media-dir', path.join(ROOT, 'media')));
 const limit = Number(arg('--limit', '3'));
 const gitPush = process.argv.includes('--git-push');
+const onlyPostId = arg('--post-id', null);
+if (onlyPostId !== null && !/^[a-z0-9][a-z0-9_-]{2,63}$/.test(onlyPostId)) throw new Error('Неверный --post-id');
 if (!['preview', 'stage'].includes(mode)) throw new Error('Режим: preview или stage');
 if (!Number.isInteger(limit) || limit < 1 || limit > 20) throw new Error('Лимит от 1 до 20 фотографий');
 
@@ -97,8 +99,10 @@ async function main() {
     const filename = path.join(queueDir, name);
     return { filename, post: validatePost(JSON.parse(fs.readFileSync(filename, 'utf8')), name) };
   });
-  const ready = queue.filter(x => x.post.status === 'approved' && x.post.publishedAt.getTime() <= horizon)
+  const ready = queue.filter(x => x.post.status === 'approved' && x.post.publishedAt.getTime() <= horizon &&
+      (onlyPostId === null || x.post.id === onlyPostId))
     .sort((a, b) => a.post.publishedAt - b.post.publishedAt);
+  if (onlyPostId !== null && ready.length !== 1) throw new Error(`Нет ровно одного утверждённого поста для --post-id ${onlyPostId}`);
   console.log('SOLAR HOUSE / VK — ЗАРАНЕЕ ГОТОВИМ ФОТОГРАФИИ');
   console.log(`Режим ${mode}; ближайшие 30 дней: ${ready.length} утверждённых постов`);
   if (mode === 'preview') {
