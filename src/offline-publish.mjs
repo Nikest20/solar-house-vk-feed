@@ -116,7 +116,13 @@ async function main() {
     }
     if (state) throw new Error(`${post.id}: найден статус ${state.status}; повтор публикации запрещён.`);
     const prepared = preparedAttachment(post);
-    if (!prepared.ready) throw new Error(`${post.id}: ещё не подготовлено: ${prepared.reason}`);
+    if (!prepared.ready) {
+      // Do not let one missing photo block all later approved posts.
+      // This never sends wall.post for the incomplete entry, and the absence
+      // remains visible in Actions logs for manual recovery.
+      console.warn(`ПРОПУЩЕНО (фото не готово): ${post.id}; причина: ${prepared.reason}. Другие готовые посты проверяются дальше.`);
+      continue;
+    }
 
     const next = {
       post_id: post.id,
