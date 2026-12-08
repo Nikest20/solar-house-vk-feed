@@ -40,9 +40,13 @@ test('photo staging supports a single approved post without touching unrelated i
   assert.match(stage, /x\.post\.status === 'approved'/);
 });
 
-test('background photo staging skips an unresolved prior upload instead of blocking the remaining queue', () => {
+test('background photo staging skips unresolved prior uploads without reuploading', () => {
   const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
   const staging = fs.readFileSync(path.join(root, 'src/offline-stage.mjs'), 'utf8');
-  assert.match(staging, /else if \\(state\\) \\{[\\s\\S]*?console\\.warn\\([\\s\\S]*?continue;/);
-  assert.match(staging, /status \\$\\{state\\.status\\}; автоматический повтор заблокирован/);
+  const start = staging.indexOf('} else if (state) {');
+  assert.ok(start > 0, 'there must be an explicit branch for existing upload state');
+  const branch = staging.slice(start, staging.indexOf('} else {', start + 1));
+  assert.ok(branch.includes('console.warn('), 'warn on ambiguous state');
+  assert.ok(branch.includes('continue;'), 'skip this item without blocking later posts');
+  assert.ok(!branch.includes('runUploader('), 'never upload an attempted photo a second time');
 });
