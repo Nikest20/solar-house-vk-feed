@@ -134,14 +134,18 @@ async function main() {
       const digest = contentDigest(post);
       let state = read(post.id);
       if (state && (state.content_sha256 !== digest || state.image_sha256 !== imageHash)) {
-        throw new Error(`${post.id}: изменилось содержимое после попытки загрузки; повтор запрещён.`);
+        console.warn(`ТРЕБУЕТ ПРОВЕРКИ: ${post.id}: изменилось содержимое после попытки загрузки; автоматический повтор запрещён. Перехожу к другим постам.`);
+        continue;
       }
       let attachment;
       if (state?.status === 'photo-uploaded' && /^photo-211038294_\d{6,}$/.test(state.photo_attachment ?? '')) {
         attachment = state.photo_attachment;
         console.log(`${post.id}: повторно использую ранее подтверждённый ID ${attachment}`);
       } else if (state) {
-        throw new Error(`${post.id}: статус ${state.status}, автоматический повтор заблокирован.`);
+        // An interrupted prior upload may already have reached VK. Never retry
+        // that photo automatically, but also never block later independent posts.
+        console.warn(`ТРЕБУЕТ ПРОВЕРКИ: ${post.id}: статус ${state.status}; автоматический повтор заблокирован. Перехожу к другим постам.`);
+        continue;
       } else {
         state = { post_id: post.id, status: 'upload-attempted', image_sha256: imageHash,
           content_sha256: digest, created_at_utc: new Date().toISOString() };
