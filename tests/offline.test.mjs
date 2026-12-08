@@ -39,3 +39,10 @@ test('photo staging supports a single approved post without touching unrelated i
   assert.match(stage, /onlyPostId === null \|\| x\.post\.id === onlyPostId/);
   assert.match(stage, /x\.post\.status === 'approved'/);
 });
+
+test('background photo staging skips an unresolved prior upload instead of blocking the remaining queue', () => {
+  const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  const staging = fs.readFileSync(path.join(root, 'src/offline-stage.mjs'), 'utf8');
+  assert.match(staging, /else if \\(state\\) \\{[\\s\\S]*?console\\.warn\\([\\s\\S]*?continue;/);
+  assert.match(staging, /status \\$\\{state\\.status\\}; автоматический повтор заблокирован/);
+});
